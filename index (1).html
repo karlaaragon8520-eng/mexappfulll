@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Descargar mexappfull | App Oficial Android</title>
+  <style>
+    :root {
+      --bg: #05070e;
+      --surface: rgba(14, 19, 34, 0.78);
+      --surface-2: rgba(20, 27, 48, 0.85);
+      --gold: #f7c348;
+      --gold-dark: #d48c11;
+      --red: #ff3b5c;
+      --blue: #2f7bff;
+      --purple: #9b51e0;
+      --green: #2ee59d;
+      --text: #f5f7ff;
+      --muted: #98a4c7;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(47, 123, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(155, 81, 224, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(255, 59, 92, 0.14), transparent 45%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo de cuadrícula sutil */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Orbes luminosos animados */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: float 9s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 260px; height: 260px;
+      background: var(--blue);
+      top: -60px; left: -60px;
+    }
+    .orb-2 {
+      width: 280px; height: 280px;
+      background: var(--purple);
+      bottom: -80px; right: -60px;
+      animation-delay: -4s;
+    }
+    .orb-3 {
+      width: 200px; height: 200px;
+      background: var(--red);
+      top: 40%; right: 8%;
+      opacity: 0.25;
+      animation-delay: -2s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(22px, -18px) scale(1.08); }
+    }
+
+    /* Tarjeta principal con borde luminoso */
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      padding: 2px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(247, 195, 72, 0.75), rgba(155, 81, 224, 0.55), rgba(47, 123, 255, 0.65), rgba(255, 59, 92, 0.65));
+      background-size: 300% 300%;
+      animation: borderGlow 8s ease infinite;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(155, 81, 224, 0.16);
+    }
+
+    @keyframes borderGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 24px;
+      padding: 30px 24px 26px;
+      text-align: center;
+    }
+
+    /* Etiqueta superior */
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(46, 229, 157, 0.12);
+      border: 1px solid rgba(46, 229, 157, 0.35);
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* Icono principal */
+    .app-icon {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #1b2242, #0d1122);
+      border: 1px solid rgba(247, 195, 72, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1.1;
+      background: linear-gradient(90deg, #ffe08a, #f7c348, #ffffff, #f7c348);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.5;
+      max-width: 390px;
+      margin: 0 auto 20px;
+    }
+
+    /* Sección de juegos */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .game-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .game-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(247, 195, 72, 0.55);
+      box-shadow: 0 8px 20px rgba(247, 195, 72, 0.12);
+    }
+    .game-item.featured {
+      grid-column: span 2;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(47, 123, 255, 0.14), rgba(155, 81, 224, 0.14));
+      border-color: rgba(155, 81, 224, 0.35);
+    }
+
+    .g-emoji {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .g-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .g-tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Botón de descarga con efecto brillo */
+    .btn-download {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffe07d 0%, var(--gold) 45%, var(--gold-dark) 100%);
+      color: #0e0e11;
+      font-size: 1.06rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(247, 195, 72, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-download::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-20deg);
+      animation: shine 3.2s infinite;
+    }
+    @keyframes shine {
+      0% { left: -100%; }
+      45%, 100% { left: 160%; }
+    }
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(247, 195, 72, 0.44);
+    }
+    .btn-download:active {
+      transform: scale(0.98);
+    }
+
+    .file-meta {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Pasos de instalación */
+    .steps {
+      margin-top: 20px;
+      background: rgba(9, 13, 24, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+    }
+    .steps-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .step:last-child { margin-bottom: 0; }
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(247, 195, 72, 0.16);
+      border: 1px solid rgba(247, 195, 72, 0.45);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffe08a;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .footer {
+      margin-top: 16px;
+      font-size: 0.72rem;
+      color: rgba(152, 164, 199, 0.7);
+    }
+
+    @media (max-width: 420px) {
+      .games-grid { grid-template-columns: 1fr; }
+      .game-item.featured { grid-column: span 1; justify-content: flex-start; }
+      .card { padding: 24px 18px 22px; }
+      h1 { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="shell">
+    <main class="card">
+      <div class="badge-live">
+        <span class="dot"></span>
+        Disponible para Android
+      </div>
+
+      <div class="app-icon" aria-hidden="true">👑</div>
+
+      <h1>MEXAPPFULL</h1>
+      <p class="subtitle">
+        Descarga e instala la aplicación oficial en tu teléfono Android para acceder a todos los juegos incluidos.
+      </p>
+
+      <div class="section-label">Juegos incluidos</div>
+      <div class="games-grid">
+        <div class="game-item">
+          <div class="g-emoji">🔴</div>
+          <div>
+            <div class="g-name">Plinko</div>
+            <div class="g-tag">Multiplicadores</div>
+          </div>
+        </div>
+        <div class="game-item">
+          <div class="g-emoji">🦅</div>
+          <div>
+            <div class="g-name">Fortune Garuda 1000</div>
+            <div class="g-tag">Edición 1000x</div>
+          </div>
+        </div>
+        <div class="game-item">
+          <div class="g-emoji">🪙</div>
+          <div>
+            <div class="g-name">Fortune Coins 2</div>
+            <div class="g-tag">Premios dorados</div>
+          </div>
+        </div>
+        <div class="game-item">
+          <div class="g-emoji">🔥</div>
+          <div>
+            <div class="g-name">Fortune Garuda 500</div>
+            <div class="g-tag">Edición 500x</div>
+          </div>
+        </div>
+        <div class="game-item featured">
+          <div class="g-emoji">💎</div>
+          <div>
+            <div class="g-name">Fortune Gems 3</div>
+            <div class="g-tag">Rodillo de multiplicadores</div>
+          </div>
+        </div>
+      </div>
+
+      <a class="btn-download" href="./mexappfull.apk" download="mexappfull.apk">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        DESCARGAR MEXAPPFULL.APK
+      </a>
+
+      <div class="file-meta">
+        <span>📦 Archivo: <strong>mexappfull.apk</strong></span>
+        <span>📱 Plataforma: <strong>Android</strong></span>
+      </div>
+
+      <div class="steps">
+        <div class="steps-title">⚙️ Cómo instalar en 3 pasos</div>
+        <div class="step">
+          <span class="step-num">1</span>
+          <span>Toca el botón dorado para descargar <code>mexappfull.apk</code>.</span>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <span>Abre el archivo desde la barra de notificaciones o tu carpeta de Descargas.</span>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <span>Si Android lo solicita, activa <em>Instalar apps desconocidas</em> y pulsa <strong>Instalar</strong>.</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        mexappfull • Asegúrate de mantener <code>index.html</code> y <code>mexappfull.apk</code> en la misma carpeta.
+      </div>
+    </main>
+  </div>
+</body>
+</html>
